@@ -21,6 +21,13 @@ const trabajos = [
     img: `${base}/neon2.webp`,
     tags: ['Multicolor', 'Rosa + Azul + Amarillo', 'Negocios', 'Alto Impacto'],
   },
+  {
+    titulo: 'Reparación de letrero neón LED «Moquegua Late»',
+    desc: 'Reparamos este letrero de neón LED con un corazón azul, una línea de pulso roja y letras blancas.',
+    img: `${base}/moquegua-late.webp`,
+    tags: ['Reparación', 'Neón LED', 'Base acrílica'],
+    encuadreCompleto: true,
+  },
 ]
 
 const beneficios = [
@@ -221,7 +228,7 @@ const tecnicas = [
               <img
                 src={t.img}
                 alt={t.titulo}
-                class="w-full max-h-[760px] object-cover mx-auto"
+                class:list={['w-full max-h-[760px] mx-auto', t.encuadreCompleto ? 'object-contain' : 'object-cover']}
                 loading="lazy"
                 decoding="async"
               />
