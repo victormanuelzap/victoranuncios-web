@@ -1,0 +1,161 @@
+---
+import Layout from '../../layouts/Layout.astro'
+
+const base = `${import.meta.env.BASE_URL}assets/services/pantallas-led`
+const title = 'Pantallas LED publicitarias en Arequipa | Victor Anuncios'
+const description = 'Cotiza tótems digitales y pantallas LED para interior y exterior en Arequipa. Compara modelos KINGAURORA P1.86, P2.5, P3.91, P5 y P10.'
+const waLink = (producto = 'una pantalla LED publicitaria') => {
+  const message = `Hola, Victor Anuncios. Quiero cotizar ${producto} en Arequipa. El uso será ____ y la medida aproximada es ____.`
+  return `https://wa.me/51946182531?text=${encodeURIComponent(message)}`
+}
+
+const secciones = [
+  {
+    id: 'totems',
+    titulo: 'Tótems LED digitales para interior',
+    introduccion: 'Equipos verticales para mostrar promociones, menús, videos o información en recepciones, locales y ferias.',
+    productos: [
+      { nombre: 'Tótem Max plegable P1.86', imagen: 'max-p186', ficha: '2,00 × 0,64 m · 450 nits', uso: 'Para promociones en recepciones, restaurantes y salas de reuniones. El paso de píxel de 1,86 mm favorece la lectura de cerca.' },
+      { nombre: 'Tótem Max plegable P2.5', imagen: 'max-p25', ficha: '2,00 × 0,64 m · 450 nits · 3840 Hz', uso: 'Una opción plegable para ferias, campañas y eventos corporativos.' },
+      { nombre: 'Tótem XL P1.86', imagen: 'xl', ficha: '2,00 × 1,00 m · IP65 frontal / IP54 trasero', uso: 'Su formato más ancho ofrece espacio para videos y promociones en entradas y recepciones.' },
+      { nombre: 'Tótem Standard P1.86 / P2.5', imagen: 'standard', ficha: '1,70 × 0,70 m · gabinete de aluminio', uso: 'Formato vertical fijo para puntos de atención, recepciones y exhibiciones.' },
+      { nombre: 'Tótem Mini doble cara', imagen: 'doble-cara', ficha: '450 nits · IP65 frontal / IP54 trasero', uso: 'Para mostrar contenido hacia dos sentidos de circulación en restaurantes, cafeterías y bares.' },
+      { nombre: 'Pescera M', imagen: 'pescera', ficha: '550 nits · IP65 frontal / IP54 trasero', uso: 'Formato compacto para exhibir contenido en oficinas y recepciones.' },
+      { nombre: 'Tótem Mini P1.86', imagen: 'mini-p186', ficha: '1,40 × 0,70 m · IP65 frontal / IP54 trasero', uso: 'Formato compacto para menús y promociones en restaurantes y patios de comidas.' },
+      { nombre: 'Tótem Mini P2.5', imagen: 'mini-p25', ficha: '1,40 × 0,70 m · 160 000 píxeles/m²', uso: 'Para presentar promociones y videos en stands, ferias y exposiciones.' },
+    ],
+  },
+  {
+    id: 'interior',
+    titulo: 'Pantallas LED modulares para interior',
+    introduccion: 'Los módulos se combinan para definir el ancho, el alto y la resolución de la pantalla según el espacio.',
+    productos: [
+      { nombre: 'Módulo interior P1.86', imagen: 'interior-p186', ficha: 'Paso de 1,86 mm · matriz de 172 × 86 píxeles', uso: 'Para estudios, recepciones y espacios corporativos donde la gente verá el contenido de cerca.' },
+      { nombre: 'Módulo interior P2.5', imagen: 'interior-p25', ficha: 'Paso de 2,5 mm · matriz de 128 × 64 píxeles', uso: 'Para auditorios, salas de reuniones y publicidad dinámica en espacios techados.' },
+    ],
+  },
+  {
+    id: 'exterior',
+    titulo: 'Pantallas LED para exterior',
+    introduccion: 'Selecciona el equipo según la distancia del público, la exposición al sol y las condiciones del lugar de instalación.',
+    productos: [
+      { nombre: 'Gabinete exterior P3.91', imagen: 'exterior-p391', ficha: 'Paso de 3,91 mm · IP65 frontal / IP54 trasero', uso: 'Para publicidad exterior, conciertos y festivales cuando se busca más detalle que con pasos de píxel mayores.' },
+      { nombre: 'Módulo exterior P5', imagen: 'exterior-p5', ficha: 'Paso de 5 mm · 4500 nits', uso: 'Para publicidad en plazas, fachadas y eventos al aire libre.' },
+      { nombre: 'Gabinete exterior P10', imagen: 'exterior-p10', ficha: 'Paso de 10 mm · 8000 a 10 000 nits', uso: 'Para vallas, escenarios y complejos deportivos con público a mayor distancia.' },
+    ],
+  },
+]
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords="pantallas LED Arequipa, tótems digitales Arequipa, pantallas LED para publicidad, pantallas LED para exterior"
+  canonical="https://victoranuncios.com/servicios/pantallas-led/"
+>
+  <section class="led-hero">
+    <div class="led-wrap hero-grid">
+      <div>
+        <h1>Pantallas LED publicitarias en Arequipa</h1>
+        <p>Muestra promociones, menús y videos con tótems digitales y pantallas LED KINGAURORA para locales, empresas y eventos.</p>
+        <div class="actions">
+          <a class="button" href={waLink()}>Cotizar por WhatsApp</a>
+          <a class="button outline" href="#totems">Ver modelos</a>
+        </div>
+      </div>
+      <img src={`${base}/portada.webp`} alt="Pantallas LED verticales del catálogo KINGAURORA" width="1025" height="796" fetchpriority="high" />
+    </div>
+  </section>
+
+  <div class="led-wrap catalogo">
+    <nav class="categories" aria-label="Tipos de pantallas LED">
+      <a href="#totems">Tótems digitales</a>
+      <a href="#interior">Pantallas de interior</a>
+      <a href="#exterior">Pantallas de exterior</a>
+      <a href="#como-elegir">Cómo elegir</a>
+    </nav>
+
+    {secciones.map(({ id, titulo, introduccion, productos }) => (
+      <section class="group" id={id} aria-labelledby={`${id}-titulo`}>
+        <h2 id={`${id}-titulo`}>{titulo}</h2>
+        <p class="intro">{introduccion}</p>
+        <div class="product-grid">
+          {productos.map(({ nombre, imagen, ficha, uso }) => (
+            <article class="product">
+              <img src={`${base}/${imagen}.webp`} alt={nombre} width="480" height="320" loading="lazy" decoding="async" />
+              <div class="product-content">
+                <h3>{nombre}</h3>
+                <p class="specs">{ficha}</p>
+                <p>{uso}</p>
+                <a class="button" href={waLink(nombre)} aria-label={`Cotizar ${nombre} por WhatsApp`}>Cotizar por WhatsApp</a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <section class="guide group" id="como-elegir">
+      <h2>Cómo elegir tu pantalla LED</h2>
+      <details open>
+        <summary>¿Qué significan P1.86, P2.5, P3.91, P5 y P10?</summary>
+        <p>Indican la separación entre los centros de dos píxeles, en milímetros. Cuanto menor es ese número, más píxeles caben en la misma superficie y mejor se aprecian los detalles de cerca. Para elegir considera la distancia del público y el tamaño del texto que mostrarás.</p>
+      </details>
+      <details>
+        <summary>¿Qué cambia entre una pantalla de interior y una de exterior?</summary>
+        <p>En exterior importan el brillo bajo la luz del día, la protección por cada cara y la exposición directa a lluvia y polvo. La ubicación, la estructura y el acceso para mantenimiento se revisan al cotizar.</p>
+      </details>
+      <details>
+        <summary>¿Puedo pedir una pantalla de otra medida?</summary>
+        <p>Las pantallas modulares pueden adaptarse al espacio por múltiplos del módulo o gabinete elegido. Envíanos la medida disponible y una foto del lugar para revisar la configuración.</p>
+      </details>
+      <details>
+        <summary>¿Qué incluye la cotización?</summary>
+        <p>Indícanos si necesitas solo el equipo o también envío, estructura, instalación y configuración. La propuesta debe detallar qué incluye, disponibilidad, plazo y condiciones de garantía del modelo.</p>
+      </details>
+    </section>
+
+    <section class="contact group">
+      <h2>Cotiza tu pantalla LED en Arequipa</h2>
+      <p>Envíanos una foto del lugar, el ancho y alto disponibles, y cuéntanos si la usarás en interior o exterior.</p>
+      <a class="button" href={waLink()}>Escribir al 946 182 531</a>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .led-wrap { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+  .led-hero { background: #101c32; color: #fff; padding: clamp(2.5rem, 7vw, 6rem) 0; }
+  .hero-grid { display: grid; align-items: center; gap: 2rem; grid-template-columns: 1fr 1fr; }
+  .hero-grid img { width: 100%; height: auto; border-radius: 1rem; }
+  h1, h2, h3 { font-weight: 750; line-height: 1.12; }
+  h1 { font-size: clamp(2.2rem, 5vw, 4.4rem); color: #fff; margin-bottom: 1rem; }
+  h2 { font-size: clamp(1.65rem, 3vw, 2.4rem); }
+  h3 { font-size: 1.22rem; }
+  p { line-height: 1.65; }
+  .led-hero p { max-width: 44ch; color: #dbe7f7; font-size: 1.1rem; }
+  .actions, .categories { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .actions { margin-top: 1.5rem; }
+  .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid transparent; border-radius: .65rem; background: #157347; color: #fff; padding: .65rem 1rem; font-weight: 700; text-decoration: none; }
+  .button:hover { background: #0d5b36; color: #fff; }
+  .outline { border-color: #b4c4dc; background: transparent; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid #3295ff; outline-offset: 3px; }
+  .catalogo { padding-block: 2rem 4rem; color: #15233a; }
+  .categories a { background: #eef3fa; color: #15345d; border-radius: .55rem; padding: .65rem .9rem; text-decoration: none; font-weight: 650; }
+  .categories a:hover { text-decoration: underline; }
+  .group { margin-top: 3.5rem; scroll-margin-top: 7rem; }
+  .intro { margin: .65rem 0 1.25rem; max-width: 74ch; }
+  .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
+  .product { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #d9e2ee; border-radius: .9rem; background: #fff; }
+  .product img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; padding: .9rem; background: #eef3fa; }
+  .product-content { flex: 1; display: flex; align-items: flex-start; flex-direction: column; gap: .65rem; padding: 1.15rem; }
+  .product-content a { margin-top: auto; }
+  .specs { font-size: .9rem; font-weight: 650; color: #214f80; }
+  .guide details { border-bottom: 1px solid #d9e2ee; padding: 1rem 0; }
+  .guide summary { cursor: pointer; font-weight: 700; }
+  .guide p { margin-top: .55rem; max-width: 78ch; }
+  .contact { padding: clamp(1rem, 4vw, 2.5rem); background: #eef3fa; border-radius: 1rem; }
+  .contact p { margin: .7rem 0 1rem; }
+  @media (max-width: 850px) { .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .hero-grid, .product-grid { grid-template-columns: 1fr; } }
+</style>
